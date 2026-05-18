@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { uploadApi, resumeApi } from '../services/api'
 import FileUpload from '../components/FileUpload'
 import { FileText, Upload as UploadIcon, CheckCircle, Target, BarChart3, Zap } from 'lucide-react'
+import { triggerConfetti } from '../lib/confetti'
 
 // Configuration for file size validation
 const FILE_SIZE_CONFIG = {
@@ -56,6 +57,7 @@ export default function Upload() {
       })
 
       setUploadComplete(true)
+      triggerConfetti()
       toast.success('Resume uploaded successfully!')
 
       // Redirect to enhance page after a brief delay

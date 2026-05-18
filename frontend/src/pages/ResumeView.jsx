@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import ReactMarkdown from 'react-markdown'
 import { resumeApi } from '../services/api'
 import Button from '../components/Button'
 import Card from '../components/Card'
+import { triggerConfetti } from '../lib/confetti'
 
 export default function ResumeView() {
   const { resumeId } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [resume, setResume] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -18,6 +20,13 @@ export default function ResumeView() {
   useEffect(() => {
     fetchResume()
   }, [resumeId])
+
+  useEffect(() => {
+    if (location.state?.celebrate && resume) {
+      triggerConfetti()
+      navigate(location.pathname, { replace: true, state: {} })
+    }
+  }, [location.state, resume, navigate, location.pathname])
 
   const fetchResume = async () => {
     try {
@@ -98,7 +107,7 @@ export default function ResumeView() {
     <div className="min-h-screen bg-black">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6 no-print">
           <div>
             <h1 className="text-2xl font-bold text-white">{resume?.title}</h1>
             <p className="text-neutral-400">
@@ -121,7 +130,7 @@ export default function ResumeView() {
         </div>
 
         {/* Tab Navigation */}
-        <div className="border-b border-neutral-800 mb-6">
+        <div className="border-b border-neutral-800 mb-6 no-print">
           <nav className="flex gap-8">
             {resume?.enhancedText && (
               <button
@@ -149,10 +158,10 @@ export default function ResumeView() {
         {/* Content */}
         <Card>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
-            <h2 className="text-lg font-medium text-white">
+            <h2 className="text-lg font-medium text-white no-print">
               {activeTab === 'enhanced' ? 'AI-Enhanced Resume' : 'Original Resume'}
             </h2>
-            <div className="flex gap-2">
+            <div className="flex gap-2 no-print">
               <Button
                 variant="primary"
                 onClick={handleDownloadPdf}
@@ -240,7 +249,7 @@ export default function ResumeView() {
 
         {/* Metadata */}
         {resume?.preferences && Object.keys(resume.preferences).length > 0 && (
-          <Card className="mt-6">
+          <Card className="mt-6 no-print">
             <h3 className="text-lg font-medium text-white mb-4">Enhancement Settings Used</h3>
             <div className="grid sm:grid-cols-2 gap-4 text-sm">
               {resume.jobRole && (

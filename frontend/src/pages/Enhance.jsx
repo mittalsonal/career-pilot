@@ -443,7 +443,7 @@ export default function Enhance() {
       })
 
       toast.success('Resume enhanced successfully!')
-      navigate(`/resume/${resumeId}`)
+      navigate(`/resume/${resumeId}`, { state: { celebrate: true } })
     } catch (error) {
       toast.error(error.message || 'Failed to enhance resume')
     } finally {

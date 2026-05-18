@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
 import WorldMap from "./WorldMap";
-import { AnimatedGradientText, AnimatedLetters } from "./AnimatedText";
+import { AnimatedGradientText, AnimatedLetters, AnimatedCounter } from "./AnimatedText";
 import FeaturesCard from "./FeaturesCard";
 
 const worldMapDots = [
@@ -139,13 +139,15 @@ export default function HeroSection() {
             className="flex flex-wrap justify-center gap-8 md:gap-16 mt-16 pt-8 border-t border-zinc-800"
           >
             {[
-              { value: "10K+", label: "Active Jobs" },
-              { value: "95%", label: "ATS Success" },
-              { value: "2.5x", label: "Faster Hiring" },
-              { value: "50K+", label: "Users" },
+              { value: "10000+", label: "Resumes Enhanced" },
+              { value: "98%", label: "Success Rate" },
+              { value: "150+", label: "Partner Companies" },
+              { value: "50000+", label: "Active Users" },
             ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-white">{stat.value}</div>
+              <div key={index} className="text-center min-w-[120px]">
+                <div className="text-2xl md:text-3xl font-bold text-white">
+                  <AnimatedCounter value={stat.value} />
+                </div>
                 <div className="text-sm text-zinc-500 mt-1">{stat.label}</div>
               </div>
             ))}

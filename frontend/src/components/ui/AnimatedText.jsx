@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
 export function AnimatedGradientText({ children, className = "" }) {
   return (
@@ -55,5 +56,47 @@ export function FadeInText({ children, className = "", delay = 0 }) {
     >
       {children}
     </motion.span>
+  );
+}
+
+export function AnimatedCounter({ value, duration = 2000 }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  
+  // Extract number and suffix
+  const numericValue = parseInt(value.replace(/[^0-9.]/g, ""), 10) || 0;
+  const suffix = value.replace(/[0-9.]/g, "");
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    let start = 0;
+    const end = numericValue;
+    if (start === end) return;
+
+    const totalMiliseconds = duration;
+    const incrementTime = Math.max(Math.floor(totalMiliseconds / end), 20);
+    
+    let timer = setInterval(() => {
+      start += Math.ceil(end / (totalMiliseconds / incrementTime));
+      if (start >= end) {
+        clearInterval(timer);
+        setCount(end);
+      } else {
+        setCount(start);
+      }
+    }, incrementTime);
+
+    return () => clearInterval(timer);
+  }, [isInView, numericValue, duration]);
+
+  const displayCount = count.toLocaleString();
+
+  return (
+    <span ref={ref}>
+      {displayCount}
+      {suffix}
+    </span>
   );
 }

@@ -192,3 +192,86 @@ input:focus, textarea:focus, select:focus {
   background: inherit;
   animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT-FRIENDLY RESUME STYLES
+═══════════════════════════════════════════════════════════════ */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+
+  /* Hide headers, footers, buttons, background glow elements */
+  .no-print,
+  nav,
+  header,
+  footer,
+  aside,
+  button,
+  a,
+  .fixed,
+  .absolute,
+  .flex.gap-2,
+  .border-b {
+    display: none !important;
+  }
+
+  /* Reset outer layouts for print layout */
+  .min-h-screen,
+  .max-w-5xl,
+  .py-8,
+  .px-4 {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Reset Card UI boundaries and shadows */
+  .shadow-lg,
+  .border,
+  .rounded-lg,
+  .bg-white,
+  .bg-neutral-800,
+  .bg-neutral-900\/50,
+  .border-neutral-800 {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Clean resume preview formatting */
+  .resume-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .resume-preview *,
+  pre {
+    color: #000000 !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Page break rules for polished layout */
+  h1, h2, h3 {
+    page-break-after: avoid !important;
+  }
+
+  ul, li, p {
+    page-break-inside: avoid !important;
+  }
+}
